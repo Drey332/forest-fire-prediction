@@ -1,0 +1,16 @@
+<svg width="180" height="60" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title>DIMS brand mark</title>
+  <defs>
+    <linearGradient id="dimsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1dd3b0"/>
+      <stop offset="50%" stop-color="#19c1ff"/>
+      <stop offset="100%" stop-color="#5d8bff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="176" height="56" rx="14" fill="none" stroke="url(#dimsGradient)" stroke-width="3"/>
+  <path d="M32 16h10c9 0 15 5.6 15 14s-6 14-15 14H32V16zm10 22c6.1 0 9.7-3.5 9.7-8s-3.6-8-9.7-8H37v16h5z" fill="url(#dimsGradient)"/>
+  <path d="M70 16h6l7 28h-6l-1.2-5.4H69.8L68.6 44h-6L70 16zm3.1 17.8-2.4-11.4-2.4 11.4h4.8z" fill="#e9f2ff"/>
+  <path d="M91 16h6v28h-6V16z" fill="#e9f2ff"/>
+  <path d="M107 16h6.2l9.1 16.8V16h5.8v28h-5.8l-9.5-17.4V44H107V16z" fill="#e9f2ff"/>
+  <path d="M141 16h10.5c8.7 0 14.5 5.3 14.5 14s-5.8 14-14.5 14H141V16zm10.5 22c5.2 0 8.5-3.2 8.5-8s-3.3-8-8.5-8H147v16h4.5z" fill="#e9f2ff"/>
+</svg>

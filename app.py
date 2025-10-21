@@ -12,6 +12,22 @@ warnings.filterwarnings("ignore")
 
 app = Flask(__name__)
 
+FEATURE_ORDER = [
+    'sea_surface_temperature',
+    'wind_gust_speed',
+    'wave_height',
+    'visibility_range',
+    'barometric_pressure'
+]
+
+FEATURE_ORDER_REG = [
+    'sea_surface_temperature_reg',
+    'wind_gust_speed_reg',
+    'wave_height_reg',
+    'visibility_range_reg',
+    'barometric_pressure_reg'
+]
+
 # Import Classification and Regression model file
 pickle_in = bz2.BZ2File('model/classification.pkl', 'rb')
 R_pickle_in = bz2.BZ2File('model/regression.pkl', 'rb')
@@ -46,15 +62,14 @@ def home():
 def predict_api():
     try:
         data = request.json['data']
-        print(data)
-        log.info('Input from Api testing', data)
-        new_data = [list(data.values())]
+        log.info('Input from Api testing %s', data)
+        new_data = [[float(data[feature]) for feature in FEATURE_ORDER]]
         final_data = scaler.transform(new_data)
         output = int(model_C.predict(final_data)[0])
         if output == 1:
-            text = 'The Forest in Danger'
+            text = 'Platform operating outside safe limits'
         else:
-            text = 'Forest is Safe'
+            text = 'Platform conditions nominal'
         return jsonify(text, output)
     except Exception as e:
         output = 'Check the in input again!'
@@ -66,16 +81,21 @@ def predict_api():
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        data = [float(x) for x in request.form.values()]
-        final_features = [np.array(data)]
+        values = []
+        for feature in FEATURE_ORDER:
+            raw_value = request.form.get(feature)
+            if raw_value is None:
+                raise ValueError(f"Missing form field: {feature}")
+            values.append(float(raw_value))
+        final_features = [np.array(values)]
         final_features = scaler.transform(final_features)
         output = model_C.predict(final_features)[0]
         log.info('Prediction done for Classification model')
         if output == 0:
-            text = 'Forest is Safe!'
+            text = 'Conditions nominal — continue standard operations.'
         else:
-            text = 'Forest is in Danger!'
-        return render_template('index.html', prediction_text1="{} --- Chance of Fire is {}".format(text, output))
+            text = 'Elevated risk detected — initiate mitigation protocols.'
+        return render_template('index.html', prediction_text1="{} --- Incident probability score: {}".format(text, output))
     except Exception as e:
         log.error('Input error, check input', e)
         return render_template('index.html', prediction_text1="Check the Input again!!!")
@@ -85,15 +105,19 @@ def predict():
 @app.route('/predictR', methods=['POST'])
 def predictR():
     try:
-        data = [float(x) for x in request.form.values()]
-        data = [np.array(data)]
-        data = scaler.transform(data)
+        values = []
+        for feature in FEATURE_ORDER_REG:
+            raw_value = request.form.get(feature)
+            if raw_value is None:
+                raise ValueError(f"Missing form field: {feature}")
+            values.append(float(raw_value))
+        data = scaler.transform([np.array(values)])
         output = model_R.predict(data)[0]
         log.info('Prediction done for Regression model')
         if output > 15:
-            return render_template('index.html', prediction_text2="Fuel Moisture Code index is {:.4f} ---- Warning!!! High hazard rating".format(output))
+            return render_template('index.html', prediction_text2="Composite stress index is {:.4f} ---- Warning! Schedule immediate inspection.".format(output))
         else:
-            return render_template('index.html', prediction_text2="Fuel Moisture Code index is {:.4f} ---- Safe.. Low hazard rating".format(output))
+            return render_template('index.html', prediction_text2="Composite stress index is {:.4f} ---- Stable operating window.".format(output))
     except Exception as e:
         log.error('Input error, check input', e)
         return render_template('index.html', prediction_text2="Check the Input again!!!")

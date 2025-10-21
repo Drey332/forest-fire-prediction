@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Forest Fire Prediction</title>
+    <title>DIMS Offshore Risk Intelligence</title>
 
     <link rel="stylesheet" href="{{ url_for('static',filename='fonts/material-icon/css/material-design-iconic-font.min.css')}}">
     <link rel="stylesheet" href="{{ url_for('static',filename='vendor/jquery-ui/jquery-ui.min.css')}}">
@@ -16,47 +16,39 @@
     <div class="main">
         
         <div class="header">
-            <img src="{{ url_for('static', filename = 'images/header-text.png')}}" alt="">
-            <h1>ALGERIAN FOREST FIRE PREDICTION</h1>
-            <img src="{{ url_for('static', filename = 'images/dots.png')}}" alt="">
+            <img src="{{ url_for('static', filename = 'images/dims-logo.svg')}}" alt="DIMS" class="brand-mark">
+            <div class="header-copy">
+                <h1>DIMS OFFSHORE RISK STUDIO</h1>
+                <p class="subhead">Real-time health monitoring for remote platforms and subsea assets.</p>
+            </div>
+            <img src="{{ url_for('static', filename = 'images/dims-wave.svg')}}" alt="" class="header-wave">
         </div>
-        <h2>Project by Aravind S
-        	<div class="contact-details" >
-				<a href="https://github.com/aravind9722" rel="noopener noreferrer"
-					target="_blank"
-				>
-					<img src="{{ url_for('static',filename='images/Github.png') }}" />
-				</a>
-                <a href="https://www.linkedin.com/in/aravind-selvam/" rel="noopener noreferrer"
-                   target="_blank"
-				>
-					<img src="{{ url_for('static',filename='images/linkedin.png') }}" />
-				</a>
-			</div>
-        </h2>
+        <h2>Digital Infrastructure Monitoring Suite</h2>
+        <p class="intro">Feed live sensor outputs into the models below to quantify incident probability and stress conditions across your offshore installation.</p>
         <div class="container">
-            <h3>Fire Prediction (Classification Model) </h3>
+            <h3>Offshore Incident Risk (Classification Model)</h3>
+            <p class="helper-text">Use near real-time telemetry to estimate the likelihood of safety-critical events on the platform.</p>
             <form action="{{ url_for('predict')}}" id="booking-form" class="booking-form" method="POST">
                 <div class="form-group">
-                    <div class="form-Temperature">
-                        <label for="Temperature">Temperature</label>
-                        <input type="number" id="Temperature" name="Temperature" placeholder="Temperature" />
+                    <div class="form-field">
+                        <label for="sea_surface_temperature">Sea Surface Temperature (°C)</label>
+                        <input type="number" step="0.1" id="sea_surface_temperature" name="sea_surface_temperature" placeholder="e.g. 18.5" required />
                     </div>
-                    <div class="form-Ws">
-                        <label for="Ws">WindSpeed</label>
-                        <input type="number" id="Ws" name="Ws" placeholder="Wind speed" />
+                    <div class="form-field">
+                        <label for="wind_gust_speed">Wind Gust Speed (knots)</label>
+                        <input type="number" step="0.1" id="wind_gust_speed" name="wind_gust_speed" placeholder="e.g. 32.0" required />
                     </div>
-                    <div class="form-FFMC">
-                        <label for="FFMC"> Fuel Moisture Code </label>
-                        <input type="number" id="FFMC" name="FFMC" placeholder="FFMC" />
+                    <div class="form-field">
+                        <label for="wave_height">Significant Wave Height (m)</label>
+                        <input type="number" step="0.1" id="wave_height" name="wave_height" placeholder="e.g. 3.4" required />
                     </div>
-                    <div class="form-DMC">
-                        <label for="DMC">Duff Moisture Code</label>
-                        <input type="number" id="DMC" name="DMC" placeholder="DMC" />
+                    <div class="form-field">
+                        <label for="visibility_range">Visibility Range (km)</label>
+                        <input type="number" step="0.1" id="visibility_range" name="visibility_range" placeholder="e.g. 12.0" required />
                     </div>
-                    <div class="form-ISI">
-                        <label for="ISI">Initial Spread Index </label>
-                        <input type="number" id="ISI" name="ISI" placeholder="ISI" />
+                    <div class="form-field">
+                        <label for="barometric_pressure">Barometric Pressure (hPa)</label>
+                        <input type="number" step="0.1" id="barometric_pressure" name="barometric_pressure" placeholder="e.g. 1012" required />
                     </div>
                     <div class="form-submit">
                         <input type="submit" id="submit" class="submit" value="Predict" />
@@ -66,28 +58,29 @@
             </form>
         </div>
         <div class="container">
-            <h3>Fire Weather Index Prediction (Regression Model) </h3>
+            <h3>Structural Stress Forecast (Regression Model)</h3>
+            <p class="helper-text">Forecast the composite stress index generated by the maintenance planning model to prioritize inspection crews.</p>
             <form action="{{ url_for('predictR')}}" id="Reg_form" class="booking-form" method="POST">
                 <div class="form-group">
-                    <div>
-                        <label for="Temperature1">Temperature</label>
-                        <input type="text" id="Temperature1" name="Temperature" placeholder="Temperature" />
+                    <div class="form-field">
+                        <label for="sea_surface_temperature_reg">Sea Surface Temperature (°C)</label>
+                        <input type="number" step="0.1" id="sea_surface_temperature_reg" name="sea_surface_temperature_reg" placeholder="e.g. 18.5" required />
                     </div>
-                    <div>
-                        <label for="Wind_speed">Windspeed</label>
-                        <input type="text" id="Wind_speed" name="Wind_speed" placeholder="Wind speed" />
+                    <div class="form-field">
+                        <label for="wind_gust_speed_reg">Wind Gust Speed (knots)</label>
+                        <input type="number" step="0.1" id="wind_gust_speed_reg" name="wind_gust_speed_reg" placeholder="e.g. 32.0" required />
                     </div>
-                    <div>
-                        <label for="FFMC1">Fuel Moisture Code</label>
-                        <input type="text" id="FFMC1" name="FFMC" placeholder="FFMC" />
+                    <div class="form-field">
+                        <label for="wave_height_reg">Significant Wave Height (m)</label>
+                        <input type="number" step="0.1" id="wave_height_reg" name="wave_height_reg" placeholder="e.g. 3.4" required />
                     </div>
-                    <div>
-                        <label for="DMC1">Duff Moisture Code</label>
-                        <input type="text" id="DMC1" name="DMC1" placeholder="DMC" />
+                    <div class="form-field">
+                        <label for="visibility_range_reg">Visibility Range (km)</label>
+                        <input type="number" step="0.1" id="visibility_range_reg" name="visibility_range_reg" placeholder="e.g. 12.0" required />
                     </div>
-                    <div>
-                        <label for="ISI1">Initial Spread Index</label>
-                        <input type="text" id="ISI1" name="ISI1" placeholder="ISI" />
+                    <div class="form-field">
+                        <label for="barometric_pressure_reg">Barometric Pressure (hPa)</label>
+                        <input type="number" step="0.1" id="barometric_pressure_reg" name="barometric_pressure_reg" placeholder="e.g. 1012" required />
                     </div>
                     <div class="form-submit">
                         <input type="submit" id="submitR" class="submit" value="Predict" />
